@@ -1,0 +1,74 @@
+package ServiceCliente;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import clientes.cliente;
+
+public class ServiceClientes {
+    private final List<cliente> clientes = new ArrayList<>();
+    private int proximoId = 1;
+
+    private int indiceDe(int id) {
+        for (int i = 0; i < clientes.size(); i++) {
+            if (clientes.get(i).getId() == id) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public List<cliente> buscarTodos() {
+        return new ArrayList<>(clientes);
+    }
+
+    public cliente buscarPorId(int id) {
+        int indice = indiceDe(id);
+        if (indice == -1) {
+            return null;
+        }
+        return clientes.get(indice);
+    }
+
+    public List<cliente> buscarPorNome(String trecho) {
+        List<cliente> encontrados = new ArrayList<>();
+        String alvo = trecho.toLowerCase();
+        for (cliente cliente : clientes) {
+            if (cliente.getNome().toLowerCase().contains(alvo)) {
+                encontrados.add(cliente);
+            }
+        }
+        return encontrados;
+    }
+
+    public cliente inserir(String nome, String email, String telefone) {
+        cliente cliente = new cliente(proximoId, nome, email, telefone);
+        clientes.add(cliente);
+        proximoId++;
+        return cliente;
+    }
+
+    public boolean atualizar(int id, String nome, String email, String telefone) {
+        cliente cliente = buscarPorId(id);
+        if (cliente == null) {
+            return false;
+        }
+        cliente.setNome(nome);
+        cliente.setEmail(email);
+        cliente.setTelefone(telefone);
+        return true;
+    }
+
+    public boolean remover(int id) {
+        int indice = indiceDe(id);
+        if (indice == -1) {
+            return false;
+        }
+        clientes.remove(indice);
+        return true;
+    }
+
+    public int contar() {
+        return clientes.size();
+    }
+}
