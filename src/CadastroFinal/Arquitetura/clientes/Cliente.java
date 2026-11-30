@@ -1,12 +1,12 @@
 package clientes;
 
-public class cliente {
+public class Cliente {
     private int id;
     private String nome;
     private String email;
     private String telefone;
 
-    public cliente(int id, String nome, String email, String telefone) {
+    public Cliente(int id, String nome, String email, String telefone) {
         this.id = id;
         this.nome = nome;
         this.email = email;
