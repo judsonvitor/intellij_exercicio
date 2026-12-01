@@ -1,14 +1,14 @@
 package ControllerClientes;
 
-import ServiceClientes.ServiceCliente;
+import CadastroFinal.Arquitetura.ServiceClientes.ServiceClientes;
 import clientes.Cliente;
 
 import java.util.List;
 
 public class ControllerClientes {
-    private final ServiceCliente service;
+    private final ServiceClientes service;
 
-    public ControllerClientes(ServiceCliente service) {
+    public ControllerClientes(ServiceClientes service) {
         this.service = service;
     }
 public String cadastrar(String nome, String email, String telefone) {

@@ -1,4 +1,4 @@
-package ServiceClientes;
+package CadastroFinal.Arquitetura.ServiceClientes;
 
 import clientes.Cliente;
 import java.util.ArrayList;
@@ -6,7 +6,7 @@ import java.util.List;
 
 
 
-public class ServiceCliente {
+public class ServiceClientes {
     private final List<Cliente> clientes = new ArrayList<>();
     private int proximoId = 1;
 
