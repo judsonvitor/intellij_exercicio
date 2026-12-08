@@ -1,6 +1,6 @@
 package CadastroFinal.Arquitetura.ServiceClientes;
 
-import clientes.Cliente;
+import CadastroFinal.Arquitetura.clientes.Cliente;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,14 +48,14 @@ public class ServiceClientes {
     }
 
 
-    public Cliente inserir(String nome, String email, String telefone){
-        Cliente cliente = new Cliente(proximoId, nome, email, telefone);
+    public Cliente inserir(String nome, String email, String telefone, String cidade){
+        Cliente cliente = new Cliente(proximoId, nome, email, telefone,cidade);
         clientes.add(cliente);
         proximoId++;
         return cliente;
     }
 
-public boolean atualizar(int id, String nome, String email, String telefone){
+public boolean atualizar(int id, String nome, String email, String telefone, String cidade){
         Cliente cliente = buscarPorId(id);
         if (cliente == null) {
             return false;
@@ -63,6 +63,7 @@ public boolean atualizar(int id, String nome, String email, String telefone){
         cliente.setNome(nome);
         cliente.setEmail(email);
         cliente.setTelefone(telefone);
+        cliente.setCidae(cidade);
         return true;
 }
 

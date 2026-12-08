@@ -1,8 +1,8 @@
 package CadastroFinal.Arquitetura.app;
 
 import CadastroFinal.Arquitetura.ServiceClientes.ServiceClientes;
-import ControllerClientes.ControllerClientes;
-import visualizacao.visualizacao;
+import CadastroFinal.Arquitetura.ControllerClientes.ControllerClientes;
+import CadastroFinal.Arquitetura.viewClientes.visualizacao;
 
 import java.util.Scanner;
 
@@ -12,9 +12,9 @@ public class app {
 
         ServiceClientes service = new ServiceClientes();
         ControllerClientes controller = new ControllerClientes(service);
-        visualizacao view = new ViewCliente(ControllerClientes, scanner);
-
-        view.inicar
+        visualizacao view = new visualizacao(controller, scanner);
+        view.iniciar();
+        scanner.close();
 
     }
 }

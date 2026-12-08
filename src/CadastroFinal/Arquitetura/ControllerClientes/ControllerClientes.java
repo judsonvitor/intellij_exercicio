@@ -1,7 +1,7 @@
-package ControllerClientes;
+package CadastroFinal.Arquitetura.ControllerClientes;
 
 import CadastroFinal.Arquitetura.ServiceClientes.ServiceClientes;
-import clientes.Cliente;
+import CadastroFinal.Arquitetura.clientes.Cliente;
 
 import java.util.List;
 
@@ -11,14 +11,14 @@ public class ControllerClientes {
     public ControllerClientes(ServiceClientes service) {
         this.service = service;
     }
-public String cadastrar(String nome, String email, String telefone) {
+public String cadastrar(String nome, String email, String telefone, String cidade) {
     if (nome == null || nome.isBlank()) {
         return "Erro: o nome é obrigatório.";
     }
     if (!email.contains("@")) {
         return "Erro: e-mail inválido.";
     }
-    Cliente cliente = service.inserir(nome.strip(), email.strip(), telefone.strip());
+    Cliente cliente = service.inserir(nome.strip(), email.strip(), telefone.strip(), cidade.strip() );
     return "Cliente cadastrado com sucesso. Id: " + cliente.getId();
 }
 
@@ -53,7 +53,7 @@ public String buscarpornome(String trecho) {
         return saida.toString().strip();
 }
 
-public String atualizar (int id, String nome, String email, String telefone) {
+public String atualizar (int id, String nome, String email, String telefone, String cidade) {
         if (service.buscarPorId(id) == null ) {
             return "Erro: não existe cliente com o id " + id + ".";
         }

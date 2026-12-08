@@ -1,7 +1,7 @@
-package visualizacao;
+package CadastroFinal.Arquitetura.viewClientes;
 
-import ControllerClientes.ControllerClientes;
-import clientes.Cliente;
+import CadastroFinal.Arquitetura.ControllerClientes.ControllerClientes;
+import CadastroFinal.Arquitetura.clientes.Cliente;
 
 import java.util.Scanner;
 
@@ -70,7 +70,10 @@ private void cadastrar() {
     System.out.println("Telefone: ");
     String telefone = scanner.nextLine();
 
-    System.out.println(controller.cadastrar(nome, email, telefone));
+    System.out.println("Cidade: ");
+    String cidade = scanner.nextLine();
+
+    System.out.println(controller.cadastrar(nome, email, telefone, cidade));
 }
 
 private void buscarPorNome() {
@@ -78,6 +81,7 @@ System.out.println("Digite parte do nome: ");
 String trecho = scanner.nextLine();
 System.out.println(controller.buscarpornome(trecho));
 }
+
 private void atualizar() {
 System.out.println(controller.listar());
 System.out.println("Id do cliente que deseja atualizar: ");
@@ -101,7 +105,10 @@ int id = lerOpcao();
     System.out.println("Novo telefone ( " + cliente.getTelefone() + "):");
     String telefone = scanner.nextLine();
 
-    System.out.println(controller.atualizar(id, nome, email, telefone));
+    System.out.println("Nova cidade ( " + cliente.getCidade() + "):");
+    String cidade = scanner.nextLine();
+
+    System.out.println(controller.atualizar(id, nome, email, telefone, cidade));
 }
 private void remover (){
     System.out.println(controller.listar());

@@ -1,17 +1,21 @@
-package clientes;
+package CadastroFinal.Arquitetura.clientes;
 
 public class Cliente {
     private int id;
     private String nome;
     private String email;
     private String telefone;
+    private String cidade;
 
-    public Cliente(int id, String nome, String email, String telefone) {
+    public Cliente(int id, String nome, String email, String telefone, String cidade) {
         this.id = id;
         this.nome = nome;
         this.email = email;
         this.telefone = telefone;
+        this.cidade = cidade;
+
     }
+
 
     public int getId() {
         return id;
@@ -41,7 +45,18 @@ public class Cliente {
         this.telefone = telefone;
     }
 
-    public String toString() {
-        return String.format("[%d] %-20s %-25s %s", id, nome, email,telefone);
+    public String getCidade() {
+        return cidade;
     }
+public String setCidae() {
+        this.cidade = cidade;
+}
+
+
+
+
+    public String toString() {
+        return String.format("[%d] %-20s %-25s %s", id, nome, email,telefone,cidade);
+    }
+
 }
