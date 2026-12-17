@@ -46,6 +46,7 @@ private void apresentarMenu() {
             3 - Buscar por nomes
             4 - Atualizar cliente
             5 - Remover cliente
+            6 - Organizar por ordem alfabetica
             0 - Sair
             ============================
             """);

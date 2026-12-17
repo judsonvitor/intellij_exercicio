@@ -1,5 +1,5 @@
 package CadastroFinal.Arquitetura.ServiceClientes;
-
+import java.util.Comparator;
 import CadastroFinal.Arquitetura.clientes.Cliente;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +13,16 @@ public class ServiceClientes {
 
 
 
+
+
+    public List<Cliente> buscarpornomes () {
+        List<Cliente> copia = new ArrayList<>(clientes);
+        copia.sort(Comparator.comparing(Cliente::getNome, String.CASE_INSENSITIVE_ORDER));
+        return copia;
+    }
+
+
+
     private int indiceDe(int id) {
         for (int i = 0; i < clientes.size(); i++) {
             if (clientes.get(i).getId() == id) {
@@ -22,9 +32,19 @@ public class ServiceClientes {
         return -1;
     }
 
-    public List<Cliente> buscarTodos() {
-        return new ArrayList<>(clientes);
+
+
+    public List<Cliente> buscartodosOrdenadosPorNomes() {
+        List<Cliente> copia = new ArrayList<>(clientes);
+        copia.sort(Comparator.comparing(Cliente::getNome,String.CASE_INSENSITIVE_ORDER ) );
+        return copia;
     }
+
+
+
+
+
+
 
     public Cliente buscarPorId(int id) {
         int indice = indiceDe(id);
@@ -80,9 +100,45 @@ public boolean remover(int id) {
 public int contar() {
     return clientes.size();
 }
+public boolean existeemail (String email) {
+    if (email == null) {
+        return false;
+    }
+    String alvo = email.strip().toLowerCase();
+    for (Cliente cliente : clientes) {
+        if (cliente.getEmail() != null && cliente.getEmail().strip().toLowerCase().equals(alvo)) {
+            return true;
+        }
+    }
+return false;
+    }
+
+
+    public void Ordenarnomes () {
+        ArrayList<Cliente> copia = new ArrayList<>();
+
+
+
+    }
 
 
 
 
+
+
+
+
+
+
+
+
+
+    public void atualizar(int id, String strip, String strip1, String strip2) {
+
+    }
+
+    public List<Cliente> buscarTodos() {
+        return null;
+    }
 }
 

@@ -3,6 +3,7 @@ package CadastroFinal.Arquitetura.ControllerClientes;
 import CadastroFinal.Arquitetura.ServiceClientes.ServiceClientes;
 import CadastroFinal.Arquitetura.clientes.Cliente;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ControllerClientes {
@@ -15,12 +16,39 @@ public String cadastrar(String nome, String email, String telefone, String cidad
     if (nome == null || nome.isBlank()) {
         return "Erro: o nome é obrigatório.";
     }
-    if (!email.contains("@")) {
+    if (email == null || !email.contains("@")) {
         return "Erro: e-mail inválido.";
     }
-    Cliente cliente = service.inserir(nome.strip(), email.strip(), telefone.strip(), cidade.strip() );
+    if (service.existeemail(email)) {
+        return "Erro: já existe um cliente cadastrado com este e-mail.";
+    }
+    String tel = telefone == null ? "" : telefone.strip();
+    String cid = cidade == null ? "" : cidade.strip();
+    Cliente cliente = service.inserir(nome.strip(), email.strip(), tel, cid);
     return "Cliente cadastrado com sucesso. Id: " + cliente.getId();
 }
+
+
+public String listarPornome() {
+      List<Cliente> clientes = service.buscartodosOrdenadosPorNomes();
+      if (clientes.isEmpty()) {
+         return "--- Nenhum cliente cadastrado---";
+      }
+      StringBuilder saida = new StringBuilder();
+      saida.append("--- Cliente ordenado por nome(")
+              .append(clientes.size())
+              // TODO [revisão de erro] (high) Não está reconhecento a palavra clientes, eu acho que lá atrás eu fiz alguma coisa com nomes diferentes
+              .append(")---/n");
+      for (Cliente cliente : Cliente) {
+saida.append(cliente).append("\n");
+      }
+      return saida.toString();
+}
+
+
+
+
+
 
 public String listar() {
     List<Cliente> clientes = service.buscarTodos();
@@ -59,8 +87,7 @@ public String atualizar (int id, String nome, String email, String telefone, Str
         }
         if (nome.isBlank()) {
             return "Erro: o nome é obrigatório.";
-        }
-        service.atualizar(id, nome.strip(), email.strip(), telefone.strip());
+        }        service.atualizar(id, nome.strip(), email.strip(), telefone.strip());
         return "Cliente atualizado com sucesso.";
 
 }

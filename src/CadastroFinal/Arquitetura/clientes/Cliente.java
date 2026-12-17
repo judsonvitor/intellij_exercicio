@@ -45,10 +45,12 @@ public class Cliente {
         this.telefone = telefone;
     }
 
-    public String getCidade() {
+    public String getCidade()
+    {
         return cidade;
     }
-public String setCidae() {
+
+    public void setCidae(String cidade) {
         this.cidade = cidade;
 }
 
@@ -56,7 +58,7 @@ public String setCidae() {
 
 
     public String toString() {
-        return String.format("[%d] %-20s %-25s %s", id, nome, email,telefone,cidade);
+        return String.format("[%d] %-20s %-25s %-15s %s", id, nome, email,telefone,cidade);
     }
 
 }
